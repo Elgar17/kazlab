@@ -131,7 +131,8 @@ function TtsTab({ t }: { t: AppTranslations }) {
     }
   };
 
-  const otherModels = downloadedModels.filter((m) => m.model_id !== activeModelId);
+  const activeModel = downloadedModels.find((m) => m.model_id === activeModelId);
+  const activeModelLabel = activeModel?.display_name ?? activeModelId ?? "—";
 
   return (
     <>
@@ -146,18 +147,20 @@ function TtsTab({ t }: { t: AppTranslations }) {
             {t.settings.openModelDirectory}
           </Button>
         </KV>
-        {otherModels.length > 0 && (
+        {downloadedModels.length > 0 && (
           <KV k={t.settings.switchModel}>
             <Select
-              value=""
-              onValueChange={(id) => void handleSwitch(id)}
+              value={activeModelId ?? ""}
+              onValueChange={(id) => {
+                if (id !== activeModelId) void handleSwitch(id);
+              }}
               disabled={switching}
             >
               <SelectTrigger className="h-9 w-56">
-                <SelectValue placeholder={t.settings.switchModel} />
+                <SelectValue placeholder={activeModelLabel} />
               </SelectTrigger>
               <SelectContent>
-                {otherModels.map((m) => (
+                {downloadedModels.map((m) => (
                   <SelectItem key={m.model_id} value={m.model_id}>
                     {m.display_name}
                   </SelectItem>

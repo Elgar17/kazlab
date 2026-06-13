@@ -117,6 +117,10 @@ export async function openModelDirectory(): Promise<string> {
   return await invoke<string>("open_model_directory");
 }
 
+export async function openHistoryDirectory(): Promise<string> {
+  return await invoke<string>("open_history_directory");
+}
+
 export async function listDownloadedModels(): Promise<AvailableModelInfo[]> {
   return await invoke<AvailableModelInfo[]>("list_downloaded_models");
 }

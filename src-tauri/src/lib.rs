@@ -92,6 +92,11 @@ fn save_audio_as(src_path: String, dst_path: String) -> CmdResult<()> {
     Ok(())
 }
 
+#[tauri::command]
+fn open_history_directory() -> CmdResult<String> {
+    Ok(tts::open_audio_directory()?)
+}
+
 // ---------------------------------------------------------------------------
 // Model management commands
 // ---------------------------------------------------------------------------
@@ -178,6 +183,7 @@ pub fn run() {
             get_model_info,
             synthesize,
             save_audio_as,
+            open_history_directory,
             // model management
             get_model_status,
             list_model_sources,

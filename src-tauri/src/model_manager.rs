@@ -483,17 +483,22 @@ pub fn start_model_download(app: AppHandle, source_id: String, model_id: String)
             }
             std::fs::rename(&tmp_dir, &final_dir)?;
 
+            // 仅在该类型还没有 active 模型时(首次下载)才自动激活。
+            // 后续下载的模型不抢占用户已选中的 active 模型,
+            // 否则同时下载多个模型时,后下完的会覆盖当前选择。
             let mut store = read_active_model_store(&app)?;
-            store.insert(
-                model.kind.as_str().to_string(),
-                ActiveModelRecord {
-                    active_model_id: model.model_id.to_string(),
-                    source_id: source.id.to_string(),
-                    model_dir: final_dir.display().to_string(),
-                    installed_at: chrono::Local::now().to_rfc3339(),
-                },
-            );
-            write_active_model_store(&app, &store)?;
+            if !store.contains_key(model.kind.as_str()) {
+                store.insert(
+                    model.kind.as_str().to_string(),
+                    ActiveModelRecord {
+                        active_model_id: model.model_id.to_string(),
+                        source_id: source.id.to_string(),
+                        model_dir: final_dir.display().to_string(),
+                        installed_at: chrono::Local::now().to_rfc3339(),
+                    },
+                );
+                write_active_model_store(&app, &store)?;
+            }
             Ok(())
         }
         .await;

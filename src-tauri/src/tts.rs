@@ -182,24 +182,32 @@ impl TtsConfig {
         }
         let speed = clamp(params.speed, 0.3, 3.0);
 
+        // 把 speaker_id 钳制到当前模型的合法范围。切换到说话人更少的模型后，
+        // 前端可能仍持有旧的 speaker_id；越界的 --sid 会让 sherpa-onnx 崩溃
+        // （表现为 "exited with code None"，即被信号杀死）。
+        let max_sid = (self.model_json.num_speakers - 1).max(0);
+        let sid = params.speaker_id.clamp(0, max_sid);
+
         let out_path = generated_audio_path()?;
         let started = std::time::Instant::now();
 
-        let status = Command::new(&self.binary)
+        let output = Command::new(&self.binary)
             .arg(format!("--vits-model={}", self.model.display()))
             .arg(format!("--vits-tokens={}", self.tokens.display()))
             .arg(format!("--vits-data-dir={}", self.data_dir.display()))
-            .arg(format!("--sid={}", params.speaker_id))
+            .arg(format!("--sid={sid}"))
             .arg(format!("--speed={speed}"))
             .arg(format!("--output-filename={}", out_path.display()))
             .arg(text)
-            .status()
+            .output()
             .with_context(|| format!("spawn {}", self.binary.display()))?;
 
-        if !status.success() {
+        if !output.status.success() {
+            let stderr = String::from_utf8_lossy(&output.stderr);
             return Err(anyhow!(
-                "sherpa-onnx exited with code {:?}",
-                status.code()
+                "sherpa-onnx exited with code {:?}: {}",
+                output.status.code(),
+                stderr.trim()
             ));
         }
 
@@ -306,6 +314,17 @@ fn generated_audio_path() -> Result<PathBuf> {
     evict_old_audio(&base);
     let stamp = chrono::Local::now().format("%Y%m%d-%H%M%S-%3f");
     Ok(base.join(format!("kazlab-{stamp}.wav")))
+}
+
+/// 打开历史音频保存目录（~/.kazlab/cache/tts），返回其路径
+pub fn open_audio_directory() -> Result<String> {
+    let dir = audio_cache_dir().context("locate cache dir")?;
+    std::fs::create_dir_all(&dir)?;
+    Command::new("open")
+        .arg(&dir)
+        .status()
+        .with_context(|| format!("open {}", dir.display()))?;
+    Ok(dir.display().to_string())
 }
 
 fn audio_cache_dir() -> Option<PathBuf> {

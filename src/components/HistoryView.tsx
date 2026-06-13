@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
-import { Clock3, Copy, Check, Play, Pause, Download, Trash2 } from "lucide-react";
+import { Clock3, Copy, Check, Play, Pause, Download, Trash2, FolderOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { saveAudioAs } from "@/lib/tts";
+import { saveAudioAs, openHistoryDirectory } from "@/lib/tts";
 import { save } from "@tauri-apps/plugin-dialog";
 import type { SynthesisResult } from "@/lib/tts";
 import type { AppLanguage, AppTranslations } from "@/lib/i18n";
@@ -135,9 +135,14 @@ export function HistoryView({
           <h1 className="text-2xl font-semibold text-slate-900">{t.history.title}</h1>
           <p className="text-sm text-slate-500 mt-1">{t.history.subtitle}</p>
         </div>
-        <Button variant="outline" size="sm" onClick={onClear} disabled={items.length === 0}>
-          <Trash2 className="size-4" /> {t.history.clear}
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" size="sm" onClick={() => void openHistoryDirectory()}>
+            <FolderOpen className="size-4" /> {t.history.openDirectory}
+          </Button>
+          <Button variant="outline" size="sm" onClick={onClear} disabled={items.length === 0}>
+            <Trash2 className="size-4" /> {t.history.clear}
+          </Button>
+        </div>
       </header>
 
       <div className="flex-1 px-8 pb-6 space-y-3 overflow-auto">
