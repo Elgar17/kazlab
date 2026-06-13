@@ -1,11 +1,15 @@
 <p align="center">
-  <img src="public/favicon.svg" alt="kazlab logo" width="96" height="96" />
+  <img src="public/favicon.svg" alt="kazlab logo" width="96" height="96" style="filter: drop-shadow(0 10px 20px rgba(37, 99, 235, 0.25));" />
 </p>
 
 <h1 align="center">kazlab</h1>
+<h4 align="center">Kazakh text-to-speech, speech recognition, and text translation</h4>
 
 <p align="center">
-  <a href="https://github.com/Elgar17/kazlab/releases">Download App</a>
+  <img src="https://img.shields.io/github/downloads/Elgar17/kazlab/total.svg" alt="Downloads">
+  <a href="https://img.shields.io/badge/-macOS-black?&logo=apple&logoColor=white">
+    <img src="https://img.shields.io/badge/-macOS-black?&logo=apple&logoColor=white" alt="macOS">
+  </a>
 </p>
 
 <p align="center">
@@ -21,6 +25,10 @@ kazlab is a local-first Kazakh AI language lab built with **Tauri + React + shad
 - **Optional model**: Piper VITS Kazakh models, such as `kk_KZ-issai-high` (22050 Hz, high quality).
 - **Speakers**: After downloading a multi-speaker model, voices can be switched directly in the UI.
 - **Phonemization**: espeak-ng data is provided through model or app resources and follows its original license.
+
+## Installation
+
+- <a href="https://github.com/Elgar17/kazlab/releases">Download App</a>
 
 ## Project Structure
 

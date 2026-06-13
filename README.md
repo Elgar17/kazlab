@@ -1,11 +1,15 @@
 <p align="center">
-  <img src="public/favicon.svg" alt="kazlab logo" width="96" height="96" />
+  <img src="public/favicon.svg" alt="kazlab logo" width="96" height="96" style="filter: drop-shadow(0 10px 20px rgba(37, 99, 235, 0.25));" />
 </p>
 
 <h1 align="center">kazlab</h1>
+<h4 align="center">哈萨克语文本转语音、语音识别、文本翻译</h4>
 
 <p align="center">
-  <a href="https://github.com/Elgar17/kazlab/releases">下载应用</a>
+  <img src="https://img.shields.io/github/downloads/Elgar17/kazlab/total.svg" alt="Downloads">
+  <a href="https://img.shields.io/badge/-macOS-black?&logo=apple&logoColor=white">
+    <img src="https://img.shields.io/badge/-macOS-black?&logo=apple&logoColor=white" alt="macOS">
+  </a>
 </p>
 
 <p align="center">
@@ -21,6 +25,10 @@ kazlab 是一个本地优先的哈萨克语 AI 语言实验室，基于 **Tauri 
 - **可选模型**：Piper VITS Kazakh models，例如 `kk_KZ-issai-high`（22050 Hz，high quality）。
 - **说话人**：下载支持多说话人的模型后，可在 UI 中实时切换。
 - **音素化**：espeak-ng 数据随模型或应用资源提供，遵循其原始许可。
+
+## 安装
+
+- <a href="https://github.com/Elgar17/kazlab/releases">下载应用</a>
 
 ## 目录结构
 
