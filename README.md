@@ -2,6 +2,8 @@
 
 kazlab 是一个本地优先的哈萨克语 AI 语言实验室，基于 **Tauri + React + shadcn/ui** 构建，完全离线运行。
 
+![kazlab home](public/home.png)
+
 - **引擎**：[sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (C++)，调用其 `sherpa-onnx-offline-tts` 静态二进制。
 - **模型**：不随 GitHub 仓库提交；首次使用时由用户在应用内下载。
 - **可选模型**：Piper VITS Kazakh models，例如 `kk_KZ-issai-high`（22050 Hz，high quality）。
