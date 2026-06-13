@@ -1,4 +1,16 @@
-# kazlab
+<p align="center">
+  <img src="public/favicon.svg" alt="kazlab logo" width="96" height="96" />
+</p>
+
+<h1 align="center">kazlab</h1>
+
+<p align="center">
+  <a href="https://github.com/Elgar17/kazlab/releases">下载应用</a>
+</p>
+
+<p align="center">
+  <strong>中文</strong> | <a href="README.en.md">English</a>
+</p>
 
 kazlab 是一个本地优先的哈萨克语 AI 语言实验室，基于 **Tauri + React + shadcn/ui** 构建，完全离线运行。
 
